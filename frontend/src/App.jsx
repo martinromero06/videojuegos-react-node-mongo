@@ -2,6 +2,7 @@ import "./App.css";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Favorites from "./Favorites";
+import { API_URL } from "./config";
 
 function App() {
   const [games, setGames] = useState([]);
@@ -9,14 +10,13 @@ function App() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3000/games")
+      .get(`${API_URL}/games`)
       .then((response) => setGames(response.data))
       .catch((err) => console.log(err));
   }, []);
 
-
   async function agregarFavorito(game) {
-    await fetch("http://localhost:3000/favorites", {
+    await fetch(`${API_URL}/favorites`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -25,12 +25,13 @@ function App() {
         image: game.background_image
       })
     });
+
     alert("Agregado a favoritos");
   }
 
-
   return (
     <div className="container">
+
       <div className="nav">
         <button onClick={() => setPagina("catalogo")}>Catálogo</button>
         <button onClick={() => setPagina("favoritos")}>Favoritos</button>
@@ -55,15 +56,14 @@ function App() {
                 >
                   Agregar a favoritos
                 </button>
-
               </div>
-
             ))}
           </div>
         </div>
       )}
 
       {pagina === "favoritos" && <Favorites />}
+
     </div>
   );
 }

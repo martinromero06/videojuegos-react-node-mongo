@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "./config";
 
 function Favorites() {
   const [favorites, setFavorites] = useState([]);
@@ -8,17 +9,17 @@ function Favorites() {
   }, []);
 
   async function obtenerFavoritos() {
-    const res = await fetch("http://localhost:3000/favorites");
+    const res = await fetch(`${API_URL}/favorites/`);
     const data = await res.json();
     setFavorites(data);
   }
 
   async function eliminarFavorito(id) {
-    await fetch(`http://localhost:3000/favorites/${id}`, {
+    await fetch(`${API_URL}/favorites/${id}`, {
       method: "DELETE"
     });
 
-    obtenerFavoritos(); // refrescar lista
+    obtenerFavoritos();
   }
 
   return (
